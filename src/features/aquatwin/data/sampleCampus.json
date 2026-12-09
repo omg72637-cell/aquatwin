@@ -1,0 +1,55 @@
+{
+  "id": "pune-illustrative-campus",
+  "name": "Pune Illustrative Campus",
+  "locationName": "Pune, Maharashtra, India",
+  "latitude": 18.5204,
+  "longitude": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "isSample": true,
+  "buildings": [
+    {
+      "id": "acad-block",
+      "name": "Academic Block A",
+      "category": "Academic",
+      "roofAreaM2": 1800,
+      "runoffCoefficient": 0.85,
+      "occupants": 650,
+      "litresPerPersonPerDay": 45,
+      "occupancyFactor": 0.75,
+      "included": true
+    },
+    {
+      "id": "hostel-north",
+      "name": "Student Hostel North",
+      "category": "Residential",
+      "roofAreaM2": 1400,
+      "runoffCoefficient": 0.82,
+      "occupants": 420,
+      "litresPerPersonPerDay": 110,
+      "occupancyFactor": 0.9,
+      "included": true
+    },
+    {
+      "id": "science-labs",
+      "name": "Science & Labs Wing",
+      "category": "Laboratory",
+      "roofAreaM2": 1100,
+      "runoffCoefficient": 0.88,
+      "occupants": 240,
+      "litresPerPersonPerDay": 65,
+      "occupancyFactor": 0.8,
+      "included": true
+    },
+    {
+      "id": "admin-auditorium",
+      "name": "Admin & Auditorium",
+      "category": "Administration",
+      "roofAreaM2": 950,
+      "runoffCoefficient": 0.8,
+      "occupants": 180,
+      "litresPerPersonPerDay": 40,
+      "occupancyFactor": 0.7,
+      "included": true
+    }
+  ]
+}

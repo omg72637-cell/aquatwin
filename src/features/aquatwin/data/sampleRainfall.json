@@ -1,0 +1,14 @@
+[
+  { "month": "Jan", "monthIndex": 0, "rainfallMm": 2, "days": 31 },
+  { "month": "Feb", "monthIndex": 1, "rainfallMm": 2, "days": 28 },
+  { "month": "Mar", "monthIndex": 2, "rainfallMm": 4, "days": 31 },
+  { "month": "Apr", "monthIndex": 3, "rainfallMm": 14, "days": 30 },
+  { "month": "May", "monthIndex": 4, "rainfallMm": 38, "days": 31 },
+  { "month": "Jun", "monthIndex": 5, "rainfallMm": 145, "days": 30 },
+  { "month": "Jul", "monthIndex": 6, "rainfallMm": 215, "days": 31 },
+  { "month": "Aug", "monthIndex": 7, "rainfallMm": 155, "days": 31 },
+  { "month": "Sep", "monthIndex": 8, "rainfallMm": 128, "days": 30 },
+  { "month": "Oct", "monthIndex": 9, "rainfallMm": 68, "days": 31 },
+  { "month": "Nov", "monthIndex": 10, "rainfallMm": 22, "days": 30 },
+  { "month": "Dec", "monthIndex": 11, "rainfallMm": 6, "days": 31 }
+]

@@ -1,0 +1,17 @@
+{
+  "locationName": "Pune, Maharashtra, India (Sample Fallback)",
+  "latitude": 18.5204,
+  "longitude": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "fetchedAt": "2026-07-15T06:00:00.000Z",
+  "daily": [
+    { "date": "Day 1", "precipitationMm": 6.4 },
+    { "date": "Day 2", "precipitationMm": 12.2 },
+    { "date": "Day 3", "precipitationMm": 3.8 },
+    { "date": "Day 4", "precipitationMm": 0.0 },
+    { "date": "Day 5", "precipitationMm": 9.5 },
+    { "date": "Day 6", "precipitationMm": 15.1 },
+    { "date": "Day 7", "precipitationMm": 4.2 }
+  ],
+  "total7DayMm": 51.2
+}
