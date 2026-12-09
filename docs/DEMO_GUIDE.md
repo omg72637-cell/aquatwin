@@ -19,6 +19,21 @@
 
 ---
 
+## Phase 2 Judge Walkthrough — Latveria Resource Control System (`#/resource-control`)
+
+1. Open **Resource Control** (`#/resource-control`) from the sidebar or mobile navigation.
+2. Observe initial telemetry: **Water Stability** at `90.1%` (**Warning**: `466 L / 420 L target`), **Energy Stability** at `100.0%` (**Stable**: `36.0 kWh / 40.0 kWh target`), **Overall Sustainability Level** at `95.1%`, `0 CORRECTED RECORDS`, and resident `R-104` (Ananya Rao) ranked **#3** (`7.5 pts`).
+3. Spot the flagged anomalous water record `REC-W-104` for resident `R-104` (`180 L` recorded vs `120 L` target, marked **Critical**).
+4. Click **Edit / Correct** on `REC-W-104`, enter `90` as the corrected value and a reason (e.g., `Meter transcription error fixed from 180 L to 90 L`), and click **Save Correction**.
+5. Observe immediate recalculation across all indicators:
+   - Water total updates from `466 L` to `376 L` (`89.5%` of `420 L` target, clearing the water grid warning to **Stable**).
+   - **Water Stability** rises from `90.1%` to `100.0%`, and **Overall Sustainability Level** rises from `95.1%` to `100.0%`.
+   - `R-104` challenge points rise from `7.5 pts` to `20.0 pts`, moving `R-104` from **#3** to **#1** on the leaderboard.
+   - `REC-W-104` displays a `CORRECTED` badge, `Original: 180 L → Corrected: 90 L`, `1 CORRECTED RECORD` telemetry counter, and an entry in **Correction History**.
+6. Click **Reset Demo Data** at any time to restore the initial illustrative sample records.
+
+---
+
 ## Backup Plan
 If venue Wi-Fi blocks Open-Meteo during the live pitch:
 1. AquaTwin automatically displays cached or bundled 7-day sample forecast data with an accurate `CACHED DATA` or `SAMPLE DATA` badge.

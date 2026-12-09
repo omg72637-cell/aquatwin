@@ -46,7 +46,7 @@ AquaTwin is a browser-based water-resource decision-support prototype for campus
 - **Testing**: `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom`
 - **Persistence**: `localStorage` with versioned keys and graceful in-memory fallback
 
-### Five Routes
+### Six Routes
 | Route | Screen | Purpose |
 |---|---|---|
 | `#/dashboard` | Dashboard | Overview, KPIs, weather summary, rainfall/demand charts |
@@ -54,6 +54,7 @@ AquaTwin is a browser-based water-resource decision-support prototype for campus
 | `#/water` | Water Calculator | Editable inputs, sliders, and formula explanations |
 | `#/scenarios` | Scenario Lab | Three interventions and side-by-side comparison |
 | `#/report` | Impact Report | Results, assumptions, CSV export, and print layout |
+| `#/resource-control` | Resource Control | Latveria Resource Control System, record correction & leaderboard |
 
 ### Visual Identity Tokens
 | Token | Value |
@@ -127,3 +128,12 @@ All calculations live in pure TypeScript files independent of React. Internal un
   2. Previously cached successful response (`CACHED DATA`)
   3. Bundled sample forecast JSON (`SAMPLE DATA`)
 - Fetch once on load or explicit refresh, never on every render.
+
+---
+
+## 5. Phase 2 Extension — Consumption Record Correction & Latveria Resource Control System
+
+- **Route**: `#/resource-control` (`ResourceControlScreen.tsx`, `RecordCorrectionModal.tsx`, `resourceControlEngine.ts`, `sampleConsumptionRecords.json`).
+- **Consumption Records**: Typed water (`L`) and energy (`kWh`) illustrative resident records with `ORIGINAL`/`CORRECTED` status, preserved `originalValue`, `previousValue`, `correctedValue`, `correctionReason`, and `correctionHistory`.
+- **Single-Source Recalculation**: Totals, target progress, resident challenge points (`clamp(round(100 * (target - actual) / target), 0, 100)`), deterministic leaderboard ranking (`residentId` tie-breaker), `WATER STABILITY`, `ENERGY STABILITY` (`clamp(100 * targetTotal / actualTotal, 0, 100)`), `OVERALL SUSTAINABILITY LEVEL` (mean of water and energy stability), and threshold warnings (`<=100%` Stable, `>100%–120%` Warning, `>120%` Critical) all derive directly from the current records array to prevent double counting.
+- **Persistence & Reset**: Persisted in `localStorage` (`aquatwin.v1.consumptionRecords`) with safe in-memory fallback and a **Reset Demo Data** action.

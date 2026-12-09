@@ -5,6 +5,7 @@ import {
   FileSpreadsheet,
   GitCompareArrows,
   LayoutDashboard,
+  ShieldAlert,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
@@ -24,6 +25,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/water', label: 'Water Calculator', shortLabel: 'Calculator', icon: Calculator },
   { to: '/scenarios', label: 'Scenario Lab', shortLabel: 'Scenarios', icon: GitCompareArrows },
   { to: '/report', label: 'Impact Report', shortLabel: 'Report', icon: FileSpreadsheet },
+  { to: '/resource-control', label: 'Resource Control', shortLabel: 'Control', icon: ShieldAlert },
 ]
 
 interface AppShellProps {
@@ -120,7 +122,7 @@ export function AppShell({
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className="no-print fixed right-0 bottom-0 left-0 z-30 grid grid-cols-5 border-t border-[#203D46] bg-[#17303B]/95 backdrop-blur lg:hidden"
+        className="no-print fixed right-0 bottom-0 left-0 z-30 grid grid-cols-6 border-t border-[#203D46] bg-[#17303B]/95 backdrop-blur lg:hidden"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon

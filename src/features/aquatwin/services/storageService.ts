@@ -5,6 +5,7 @@ export const STORAGE_KEYS = {
   WATER_CONFIG: 'aquatwin.v1.waterConfig',
   WEATHER_CACHE: 'aquatwin.v1.weatherCache',
   CALCULATOR_INPUT: 'aquatwin.v1.calculatorInput',
+  CONSUMPTION_RECORDS: 'aquatwin.v1.consumptionRecords',
 } as const
 
 function getSafeStorage(): Storage | null {

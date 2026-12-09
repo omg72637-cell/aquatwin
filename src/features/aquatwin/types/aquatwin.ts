@@ -150,3 +150,81 @@ export interface ValidationIssue {
   field: string;
   message: string;
 }
+
+export type ResourceType = 'water' | 'energy';
+
+export type ConsumptionUnit = 'L' | 'kWh';
+
+export type CorrectionStatus = 'ORIGINAL' | 'CORRECTED';
+
+export type WarningLevel = 'Stable' | 'Warning' | 'Critical';
+
+export interface CorrectionHistoryEntry {
+  id: string;
+  timestamp: string;
+  previousValue: number;
+  correctedValue: number;
+  reason: string;
+}
+
+export interface ConsumptionRecord {
+  id: string;
+  residentId: string;
+  residentName: string;
+  resourceType: ResourceType;
+  consumptionValue: number;
+  unit: ConsumptionUnit;
+  targetConsumption: number;
+  periodLabel: string;
+  correctionStatus: CorrectionStatus;
+  originalValue: number;
+  previousValue: number | null;
+  correctedValue: number | null;
+  correctionReason: string | null;
+  correctionHistory: CorrectionHistoryEntry[];
+}
+
+export interface ResourceAggregateMetrics {
+  resourceType: ResourceType;
+  unit: ConsumptionUnit;
+  recordCount: number;
+  totalActual: number;
+  totalTarget: number;
+  targetProgressPct: number;
+  stability: number;
+  warningLevel: WarningLevel;
+}
+
+export interface ResidentChallengeEntry {
+  residentId: string;
+  residentName: string;
+  recordCount: number;
+  correctedCount: number;
+  challengePoints: number;
+  rank: number;
+  waterActualLitres: number;
+  waterTargetLitres: number;
+  energyActualKwh: number;
+  energyTargetKwh: number;
+}
+
+export interface ResourceWarningItem {
+  id: string;
+  scope: 'system' | 'record';
+  resourceType: ResourceType;
+  level: WarningLevel;
+  title: string;
+  detail: string;
+  recordId?: string;
+  residentId?: string;
+}
+
+export interface ResourceControlSummary {
+  water: ResourceAggregateMetrics;
+  energy: ResourceAggregateMetrics;
+  overallSustainabilityLevel: number;
+  correctedRecordCount: number;
+  totalRecordCount: number;
+  residents: ResidentChallengeEntry[];
+  warnings: ResourceWarningItem[];
+}

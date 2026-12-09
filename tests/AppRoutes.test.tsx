@@ -18,6 +18,7 @@ describe('AquaTwin navigation routes', () => {
     ['/water', 'Water Calculator'],
     ['/scenarios', 'Scenario Lab'],
     ['/report', 'Modelled Impact Report'],
+    ['/resource-control', 'LATVERIA RESOURCE CONTROL SYSTEM'],
   ])('renders %s screen', (route, heading) => {
     render(
       <MemoryRouter initialEntries={[route]}>

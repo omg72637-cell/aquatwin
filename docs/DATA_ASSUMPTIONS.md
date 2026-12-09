@@ -50,6 +50,14 @@ Every numeric card and dataset in AquaTwin carries a source badge:
    - Gross runoff and unused year-end tank storage are **never** counted as freshwater saved.
    - Only `rainwaterUsed + greywaterReused` counts toward `freshwaterOffset`.
 
+6. **Phase 2 Resource Control & Challenge Scoring (`resourceControlEngine.ts`)**:
+   - **Record Points**: $\text{recordPoints} = \text{clamp}(\text{round}(100 \times (\text{target} - \text{actual}) / \text{target}), 0, 100)$ (0 when $\text{target} \le 0$).
+   - **Resident Challenge Points**: Arithmetic mean of the resident's record points; ranked descending with ascending `residentId` tie-breaker.
+   - **Resource Stability**: $\text{resourceStability} = \text{clamp}(100 \times \text{targetTotal} / \text{actualTotal}, 0, 100)$ (100 when $\text{actualTotal} \le 0$; 0 when $\text{targetTotal} \le 0 < \text{actualTotal}$).
+   - **Overall Sustainability Level**: $(\text{waterStability} + \text{energyStability}) / 2$.
+   - **Warning Thresholds**: $\le 100\%$ of target = `Stable`; $> 100\%$ to $120\%$ = `Warning`; $> 120\%$ = `Critical`.
+   - All sample resident records in `sampleConsumptionRecords.json` are illustrative demo data and contain no real personal information.
+
 ---
 
 ## 4. Reference Sources

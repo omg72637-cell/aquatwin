@@ -3,6 +3,7 @@ import { AppShell } from '../components/layout/AppShell'
 import { CampusScreen } from '../features/aquatwin/screens/CampusScreen'
 import { DashboardScreen } from '../features/aquatwin/screens/DashboardScreen'
 import { ImpactReportScreen } from '../features/aquatwin/screens/ImpactReportScreen'
+import { ResourceControlScreen } from '../features/aquatwin/screens/ResourceControlScreen'
 import { ScenarioLabScreen } from '../features/aquatwin/screens/ScenarioLabScreen'
 import { WaterCalculatorScreen } from '../features/aquatwin/screens/WaterCalculatorScreen'
 import { useAquaTwin } from '../hooks/useAquaTwin'
@@ -24,6 +25,7 @@ function ShellWithRoutes() {
         <Route path="/water" element={<WaterCalculatorScreen />} />
         <Route path="/scenarios" element={<ScenarioLabScreen />} />
         <Route path="/report" element={<ImpactReportScreen />} />
+        <Route path="/resource-control" element={<ResourceControlScreen />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </AppShell>

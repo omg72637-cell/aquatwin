@@ -8,10 +8,15 @@ import {
 } from 'react'
 import { calculateSinglePeriodWaterBalance } from '../features/aquatwin/calculations/calculatorEngine'
 import {
+  applyRecordCorrection,
+  deriveResourceControlSummary,
+} from '../features/aquatwin/calculations/resourceControlEngine'
+import {
   DEFAULT_WATER_CONFIG,
   simulateAllScenarios,
 } from '../features/aquatwin/calculations/scenarioEngine'
 import sampleCampusJson from '../features/aquatwin/data/sampleCampus.json'
+import sampleConsumptionRecordsJson from '../features/aquatwin/data/sampleConsumptionRecords.json'
 import sampleRainfallJson from '../features/aquatwin/data/sampleRainfall.json'
 import {
   readStoredJson,
@@ -26,8 +31,10 @@ import {
 import type {
   Building,
   Campus,
+  ConsumptionRecord,
   DataSourceMode,
   MonthlyRainfall,
+  ResourceControlSummary,
   ScenarioId,
   ScenarioResult,
   SinglePeriodCalculatorInput,
@@ -49,6 +56,8 @@ export const DEFAULT_CALCULATOR_INPUT: SinglePeriodCalculatorInput = {
 
 const DEFAULT_CAMPUS: Campus = sampleCampusJson as Campus
 const SAMPLE_RAINFALL: MonthlyRainfall[] = sampleRainfallJson as MonthlyRainfall[]
+const DEFAULT_CONSUMPTION_RECORDS: ConsumptionRecord[] =
+  sampleConsumptionRecordsJson as ConsumptionRecord[]
 
 export interface AquaTwinContextValue {
   campus: Campus
@@ -70,6 +79,14 @@ export interface AquaTwinContextValue {
   calculatorResult: SinglePeriodCalculatorResult
   weatherState: WeatherForecastState
   refreshWeather: () => void
+  consumptionRecords: ConsumptionRecord[]
+  resourceControlSummary: ResourceControlSummary
+  correctConsumptionRecord: (
+    recordId: string,
+    correctedValue: number,
+    reason: string,
+  ) => void
+  resetDemoRecords: () => void
 }
 
 export const AquaTwinContext = createContext<AquaTwinContextValue | null>(null)
@@ -100,6 +117,16 @@ function loadInitialCalculatorInput(): SinglePeriodCalculatorInput {
   return DEFAULT_CALCULATOR_INPUT
 }
 
+function loadInitialConsumptionRecords(): ConsumptionRecord[] {
+  const stored = readStoredJson<ConsumptionRecord[]>(
+    STORAGE_KEYS.CONSUMPTION_RECORDS,
+  )
+  if (Array.isArray(stored) && stored.length > 0 && typeof stored[0]?.id === 'string') {
+    return stored
+  }
+  return DEFAULT_CONSUMPTION_RECORDS
+}
+
 export function AquaTwinProvider({ children }: { children: ReactNode }) {
   const [campus, setCampus] = useState<Campus>(loadInitialCampus)
   const [waterConfig, setWaterConfig] = useState<WaterConfiguration>(
@@ -107,6 +134,9 @@ export function AquaTwinProvider({ children }: { children: ReactNode }) {
   )
   const [calculatorInput, setCalculatorInput] =
     useState<SinglePeriodCalculatorInput>(loadInitialCalculatorInput)
+  const [consumptionRecords, setConsumptionRecords] = useState<
+    ConsumptionRecord[]
+  >(loadInitialConsumptionRecords)
   const [selectedBuildingId, setSelectedBuildingId] = useState<string>(
     () => loadInitialCampus().buildings[0]?.id ?? '',
   )
@@ -245,6 +275,22 @@ export function AquaTwinProvider({ children }: { children: ReactNode }) {
     setActiveScenarioId('combined')
   }, [])
 
+  const correctConsumptionRecord = useCallback(
+    (recordId: string, correctedValue: number, reason: string) => {
+      setConsumptionRecords((prev) => {
+        const next = applyRecordCorrection(prev, recordId, correctedValue, reason)
+        writeStoredJson(STORAGE_KEYS.CONSUMPTION_RECORDS, next)
+        return next
+      })
+    },
+    [],
+  )
+
+  const resetDemoRecords = useCallback(() => {
+    removeStoredKey(STORAGE_KEYS.CONSUMPTION_RECORDS)
+    setConsumptionRecords(DEFAULT_CONSUMPTION_RECORDS)
+  }, [])
+
   const scenarios = useMemo(
     () => simulateAllScenarios(campus.buildings, SAMPLE_RAINFALL, waterConfig),
     [campus.buildings, waterConfig],
@@ -259,6 +305,11 @@ export function AquaTwinProvider({ children }: { children: ReactNode }) {
   const calculatorResult = useMemo(
     () => calculateSinglePeriodWaterBalance(calculatorInput),
     [calculatorInput],
+  )
+
+  const resourceControlSummary = useMemo(
+    () => deriveResourceControlSummary(consumptionRecords),
+    [consumptionRecords],
   )
 
   const campusDataMode: DataSourceMode = campus.isSample
@@ -288,6 +339,10 @@ export function AquaTwinProvider({ children }: { children: ReactNode }) {
       refreshWeather: () => {
         void loadWeather(true)
       },
+      consumptionRecords,
+      resourceControlSummary,
+      correctConsumptionRecord,
+      resetDemoRecords,
     }),
     [
       campus,
@@ -306,6 +361,10 @@ export function AquaTwinProvider({ children }: { children: ReactNode }) {
       calculatorResult,
       weatherState,
       loadWeather,
+      consumptionRecords,
+      resourceControlSummary,
+      correctConsumptionRecord,
+      resetDemoRecords,
     ],
   )
 
